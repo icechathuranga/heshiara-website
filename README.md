@@ -32,19 +32,23 @@ python3 -m http.server 8000
 3. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, and Save.
 4. The site goes live at `https://<username>.github.io/heshiara-website/` within a minute or two.
 
-## Before you go live — fill in the placeholders
+## Contact details
 
-Three contact values are placeholders and need real details:
+The site uses these live contact details:
 
-| What | Where |
-|------|-------|
-| **Phone number** | `index.html` — search `data-placeholder="phone"` (two links: the “Phone” row and the “Call” button). Update the `tel:` numbers. |
-| **WhatsApp number** | `index.html` — search `data-placeholder="whatsapp"` (the `https://wa.me/…` link). |
-| **Email address** | `index.html` — the “Email” row (`data-placeholder="email"`), **and** `assets/js/main.js` — the `ENQUIRY_EMAIL` constant at the top (used by the enquiry form). |
+- **Phone / WhatsApp:** 077 612 1846 (`tel:+94776121846`, `wa.me/94776121846`)
+- **Email:** heshliara@gmail.com
+
+To change them later, update the `tel:` / `wa.me` / `mailto:` links in `index.html`
+(Contact section) and the `ENQUIRY_EMAIL` constant at the top of `assets/js/main.js`
+(used by the enquiry form).
 
 The enquiry form opens the visitor's email app with the message pre-filled (no server
-needed). If you'd rather collect submissions directly, connect the form to a free
+needed). If you'd rather collect submissions in a dashboard, connect the form to a free
 service such as [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com).
+
+> **Trips & tours** is shown as an *Upcoming / Coming soon* teaser. When it's ready,
+> replace that section's copy in `index.html` (`id="trips"`).
 
 ## Notes
 

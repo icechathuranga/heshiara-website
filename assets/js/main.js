@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  /* ---- TODO: replace with the company's real email for the enquiry form ---- */
-  var ENQUIRY_EMAIL = "hello@example.com";
+  /* ---- email the enquiry form sends to ---- */
+  var ENQUIRY_EMAIL = "heshliara@gmail.com";
 
   var $  = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };

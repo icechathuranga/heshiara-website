@@ -44,7 +44,7 @@ body{
   text-rendering:optimizeLegibility;
 }
 
-img{ max-width:100%; display:block; }
+img{ max-width:100%; height:auto; display:block; }
 a{ color:inherit; }
 
 .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
@@ -132,7 +132,7 @@ a{ color:inherit; }
 .nav-list{
   list-style:none; display:flex; align-items:center; gap:28px; margin:0; padding:0;
 }
-.nav-list a{
+.nav-list a:not(.btn){
   text-decoration:none; font-weight:500; color:var(--ink-soft); font-size:.98rem;
   padding:6px 2px; position:relative;
 }
@@ -242,7 +242,7 @@ a{ color:inherit; }
 .about-copy p{ color:var(--ink-soft); font-size:1.05rem; max-width:52ch; margin:0 0 1.1rem; }
 .values{ list-style:none; margin:1.6rem 0 0; padding:0; display:grid; gap:.9rem; }
 .values li{ display:flex; align-items:center; gap:.9ch; font-weight:500; color:var(--ink); }
-.about-media{ margin:0; position:relative; }
+.about-media{ margin:0; position:relative; isolation:isolate; }
 .about-media img{
   width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--radius);
   box-shadow:var(--shadow-md);
@@ -278,7 +278,7 @@ a{ color:inherit; }
 .rentals-feature{
   display:grid; grid-template-columns:.95fr 1.05fr; gap:clamp(28px,4vw,56px); align-items:center;
 }
-.rentals-photo{ margin:0; position:relative; }
+.rentals-photo{ margin:0; position:relative; isolation:isolate; }
 .rentals-photo img{
   width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 72%;
   border-radius:var(--radius); box-shadow:var(--shadow-md);
@@ -305,7 +305,7 @@ a{ color:inherit; }
 .gallery{ background:var(--paper); }
 .grid{
   display:grid; grid-template-columns:repeat(4,1fr);
-  grid-auto-rows:200px; gap:14px;
+  grid-auto-rows:200px; gap:14px; grid-auto-flow:dense;
 }
 .shot{
   padding:0; border:0; cursor:pointer; overflow:hidden; border-radius:12px;
@@ -321,6 +321,40 @@ a{ color:inherit; }
 }
 .shot:hover img{ transform:scale(1.05); }
 .shot:hover::after{ opacity:1; }
+
+/* ============================================================
+   TRIPS & TOURS (UPCOMING)
+   ============================================================ */
+.trips{ background:var(--white); }
+.trips-grid{
+  display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,5vw,64px); align-items:center;
+}
+.badge-soon{
+  display:inline-flex; align-items:center; gap:.5ch;
+  background:var(--sky); color:#07253f; font-weight:700; font-size:.78rem;
+  letter-spacing:.04em; padding:.35em .8em; border-radius:999px;
+}
+.trips-lead{ color:var(--ink-soft); font-size:1.08rem; max-width:48ch; margin:0 0 1.6rem; }
+.trip-chips{ list-style:none; display:flex; flex-wrap:wrap; gap:.7rem; margin:0 0 1.6rem; padding:0; }
+.trip-chips li{
+  font-family:var(--font-display); font-weight:600; font-size:.92rem; color:var(--navy);
+  background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:.5em 1em;
+}
+.trips-note{ color:var(--ink-soft); font-size:.98rem; max-width:46ch; margin:0 0 1.6rem; }
+.trips-media{ margin:0; position:relative; isolation:isolate; }
+.trips-media img{
+  width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius);
+  box-shadow:var(--shadow-md); filter:saturate(1.02);
+}
+.trips-media::before{
+  content:""; position:absolute; inset:0; border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(12,30,56,0) 40%, rgba(12,30,56,.42) 100%);
+}
+.trips-ribbon{
+  position:absolute; left:16px; bottom:16px; z-index:1;
+  background:rgba(12,30,56,.85); color:#fff; font-family:var(--font-display); font-weight:600;
+  font-size:.9rem; padding:.5em 1em; border-radius:999px; backdrop-filter:blur(4px);
+}
 
 /* ============================================================
    CONTACT
@@ -419,6 +453,47 @@ a{ color:inherit; }
 .lb-next{ right:20px; }
 
 /* ============================================================
+   LOAD ANIMATION  (logo "constructs" + hero reveals once on load)
+   Resting state is the FINAL state, so reduced-motion just shows it.
+   ============================================================ */
+@keyframes logoRise{
+  from{ opacity:0; clip-path:inset(100% 0 0 0); transform:translateY(6px) scale(.95); }
+  to{   opacity:1; clip-path:inset(0 0 0 0);   transform:none; }
+}
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(16px); }
+  to{   opacity:1; transform:none; }
+}
+@keyframes mediaIn{
+  from{ opacity:0; transform:translateY(22px) scale(.985); }
+  to{   opacity:1; transform:none; }
+}
+@keyframes sweep{
+  0%{   transform:translateX(-120%); opacity:0; }
+  30%{  opacity:1; }
+  100%{ transform:translateX(220%); opacity:0; }
+}
+
+.brand-mark{ animation: logoRise .9s .05s both cubic-bezier(.2,.75,.2,1); }
+/* a sky highlight sweeps across the mark as it settles */
+.brand{ position:relative; }
+.brand::after{
+  content:""; position:absolute; top:0; bottom:0; left:0; width:30px; pointer-events:none;
+  background:linear-gradient(100deg, transparent, rgba(159,196,233,.65), transparent);
+  filter:blur(2px); transform:translateX(-120%);
+  animation: sweep 1s .55s ease-out 1 both;
+}
+.brand-name{ animation: fadeUp .6s .5s both; }
+.brand-sub{  animation: fadeUp .6s .62s both; }
+
+.hero-eyebrow{ animation: fadeUp .7s .15s both; }
+.hero-title{   animation: fadeUp .8s .28s both; }
+.hero-lead{    animation: fadeUp .8s .44s both; }
+.hero-actions{ animation: fadeUp .8s .60s both; }
+.hero-reg{     animation: fadeUp .8s .74s both; }
+.hero-media{   animation: mediaIn 1s .34s both; }
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 960px){
@@ -427,9 +502,11 @@ a{ color:inherit; }
   .hero-media img{ aspect-ratio:16/10; }
   .about-grid,
   .rentals-feature,
+  .trips-grid,
   .contact-grid{ grid-template-columns:1fr; }
   .about-media{ max-width:460px; }
   .rentals-photo{ max-width:520px; }
+  .trips-media{ order:-1; max-width:560px; }
   .footer-grid{ grid-template-columns:1fr 1fr; }
 }
 
